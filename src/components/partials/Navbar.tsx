@@ -1,9 +1,10 @@
-import { Avatar, Navbar, Dropdown, Modal, Button, CustomFlowbiteTheme } from "flowbite-react";
+import { Avatar, Navbar, Dropdown, Modal, Button, DropdownItem, DropdownHeader, DropdownDivider, NavbarCollapse, NavbarToggle, NavbarBrand, ModalHeader, ModalFooter, ModalBody } from "flowbite-react";
 import logo from "../../assets/logo.png";
 import { useState } from "react";
 import { AiFillMoon, AiFillSun } from "react-icons/ai";
 import { useThemeMode } from "flowbite-react";
 import Stepper from "./Stepper";
+import { CustomFlowbiteTheme } from "flowbite-react/types";
 
 export function NavbarComp() {
   const [darkTheme, setDarkTheme] = useState(false);
@@ -34,7 +35,7 @@ export function NavbarComp() {
 
   return (
     <Navbar fluid className="bg-gray-800">
-      <Navbar.Brand>
+      <NavbarBrand>
         <img
           src={logo}
           className="h-10 self-center whitespace-nowrap font-semibold invert"
@@ -42,9 +43,9 @@ export function NavbarComp() {
         <span className="self-center whitespace-nowrap text-2xl font-bold text-white">
           KRanBan Board
         </span>
-      </Navbar.Brand>
-      <Navbar.Toggle />
-      <Navbar.Collapse>
+      </NavbarBrand>
+      <NavbarToggle />
+      <NavbarCollapse>
         <div className="flex flex-row gap-x-4 *:cursor-pointer">
           <svg
             className="my-auto h-6 w-6 text-gray-50 hover:text-sky-400 rounded-full transition-color hover:scale-125 delay-75  ease-in"
@@ -81,36 +82,36 @@ export function NavbarComp() {
             inline
             className="shadow-xl"
           >
-            <Dropdown.Header>
+            <DropdownHeader>
               <span className="block text-lg">Raj, Kshitij</span>
               <span className="block truncate text-sm font-medium text-slate-500 ">
                 kshitij.raj@kranban.com
               </span>
-            </Dropdown.Header>
-            <Dropdown.Item
+            </DropdownHeader>
+            <DropdownItem
               className="flex flex-row justify-between"
               onClick={handleThemeChange}
             >
               <span>Theme</span>
               {darkTheme === false ? <AiFillSun /> : <AiFillMoon />}
-            </Dropdown.Item>
-            <Dropdown.Item>Settings</Dropdown.Item>
-            <Dropdown.Divider />
-            <Dropdown.Item>Sign out</Dropdown.Item>
+            </DropdownItem>
+            <DropdownItem>Settings</DropdownItem>
+            <DropdownDivider />
+            <DropdownItem>Sign out</DropdownItem>
           </Dropdown>
         </div>
-      </Navbar.Collapse>
+      </NavbarCollapse>
       <Modal
         size="12xl"
         dismissible
         show={openModal}
         onClose={() => setOpenModal(false)}
       >
-        <Modal.Header>Terms of Service</Modal.Header>
-        <Modal.Body>
+        <ModalHeader>Terms of Service</ModalHeader>
+        <ModalBody>
           
-        </Modal.Body>
-        <Modal.Footer className="flex flex-col">
+        </ModalBody>
+        <ModalFooter className="flex flex-col">
         <Stepper currentStep={currentStep} numberOfSteps={NUMBER_OF_STEPS} />
           <br />
           <section className="flex gap-10">
@@ -127,7 +128,7 @@ export function NavbarComp() {
               Next step
             </Button>
           </section>
-        </Modal.Footer>
+        </ModalFooter>
       </Modal>
     </Navbar>
   );
