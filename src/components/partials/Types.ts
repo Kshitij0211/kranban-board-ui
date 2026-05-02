@@ -14,5 +14,4 @@ export type TaskType = {
 export type SectionType = {
     status: TaskStatus,
     title: string,
-    tasks: string[]
 }

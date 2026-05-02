@@ -34,9 +34,10 @@ export default function KanbanSection({ section, tasks }: KanbanSectionProps) {
                     <span className="text-2xl font-semibold border-none bg-transparent">{section.title}</span>
                     <Badge
                         color="gray"
-                        className="flex items-center justify-center rounded-full text-xs"
+                        size="xs"
+                        className="flex justify-center rounded-full hover:bg-white"
                     >
-                        {section.tasks.length}
+                        {tasks.length}
                     </Badge>
                 </div>
             </div>
